@@ -1,12 +1,12 @@
 # Stack chifoumi.jimmydore.fr — un seul service node (statique + WebSocket).
-# Pas de ports publiés : le trafic arrive via le Caddy partagé (stack
-# ravetycoon) qui fait le TLS et reverse-proxy vers chifoumi-web:8787 sur le
-# réseau Docker `ravetycoon_default`.
+# Pas de ports publiés : le trafic arrive via le Caddy partagé qui fait le TLS
+# et reverse-proxy vers chifoumi-web:8787 sur le réseau Docker externe `edge`
+# (vps-infra/docs/edge-migration-plan.md).
 #
 # ATTENTION : le service est préfixé `chifoumi-` à dessein. Le réseau est
-# partagé avec la stack ravetycoon, qui expose déjà les alias DNS `web` et
-# `api` ; un service nommé `web` ou `api` ici capterait le trafic de l'autre
-# stack (piège déjà rencontré, cf. compose de music-bingo).
+# partagé avec les autres stacks ; un service nommé `web` ou `api` ici
+# capterait le trafic d'une autre stack (piège déjà rencontré, cf. compose de
+# music-bingo). Mono-service : pas besoin de réseau privé `default`.
 services:
   chifoumi-web:
     build:
@@ -16,8 +16,8 @@ services:
     container_name: chifoumi-web
     restart: unless-stopped
     networks:
-      - ravetycoon_default
+      - edge
 
 networks:
-  ravetycoon_default:
+  edge:
     external: true
