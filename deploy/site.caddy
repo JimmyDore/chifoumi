@@ -1,0 +1,9 @@
+# Route publique de chifoumi. Installée par le déploiement (vps-infra
+# edge/deploy-project → edge-route) dans le Caddy public (stack edge), sous le
+# nom chifoumi.caddy, après `caddy validate`, puis Caddy est rechargé à chaud.
+# Domaines autorisés : DOMAINS de /etc/deploy-projects/chifoumi.conf.
+# chifoumi — service Node unique (statique + WebSocket), pas de nginx en aval,
+# d'où le port interne 8787 au lieu de 80.
+chifoumi.jimmydore.fr {
+	reverse_proxy chifoumi-web:8787
+}
